@@ -732,7 +732,7 @@ jobs:
   whole-page:
     name: whole — the real-page checks
     if: ${{ inputs.part == 'whole' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
@@ -828,7 +828,7 @@ jobs:
   climb-rows:
     name: climb — the rows, the switch, the acceptance, the timeline, the grep
     if: ${{ inputs.part == 'climb' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4

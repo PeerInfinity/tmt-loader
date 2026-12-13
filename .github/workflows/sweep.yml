@@ -23,6 +23,10 @@
 #
 # ⚠ THIS WORKFLOW DOES NOT DEPLOY. Publishing is `.github/workflows/pages.yml`, dispatch-only, by ⚖ user ruling.
 # Adding a deploy step here would quietly restore the push-deploys-the-site behaviour that ruling removed.
+# ⚠ THE BROWSER JOBS PIN `runs-on: ubuntu-24.04` (2026-12-13). `ubuntu-latest` moved to 26.04, where Playwright 1.56
+# refuses `install --with-deps chromium` ("does not support chromium on ubuntu26.04-x64"), so every browser job died at
+# the install step. The pin keeps the browser and the package exactly as the last green sweep had them; lift it when
+# Playwright is bumped to a release that supports 26.04. Node-only jobs stay on `ubuntu-latest`.
 name: sweep
 
 on:
@@ -117,7 +121,7 @@ jobs:
   shard:
     name: M1 shard ${{ matrix.shard }}/10
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       # ⛔ A cancelled sibling would reach the merge as a MISSING SHARD — a correct refusal, but for the wrong
@@ -256,7 +260,7 @@ jobs:
   g1:
     name: G1 load — ${{ matrix.mode }} page
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -329,7 +333,7 @@ jobs:
   options:
     name: O1 — the Options section
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -396,7 +400,7 @@ jobs:
   embed:
     name: E1 — embed mode
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -461,7 +465,7 @@ jobs:
   link:
     name: L1 — link mode
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -523,7 +527,7 @@ jobs:
   log1:
     name: log-1 — the state log
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -704,7 +708,7 @@ jobs:
   qedit:
     name: qedit — the queue editor
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -769,7 +773,7 @@ jobs:
   parts:
     name: parts — every automation part visible and editable
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -834,7 +838,7 @@ jobs:
   speed:
     name: speed — speed controls and the automation's memory across a reload
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -895,7 +899,7 @@ jobs:
   whole:
     name: whole — the whole-game run (bounded), the run timeline, the templates' words
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -960,7 +964,7 @@ jobs:
   climb2:
     name: climb2 — the stage shipped off, the standing record to 130,000, the robustness rows, the grep
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -1004,7 +1008,7 @@ jobs:
   climb:
     name: climb — past M30 by parts (the rows, the switch, the acceptance), the timeline's polish, the grep
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -1283,7 +1287,7 @@ jobs:
   stages:
     name: stages — the table's stage-gated entries
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -1354,7 +1358,7 @@ jobs:
   shipq:
     name: shipq — shipped conditional queues
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -1614,7 +1618,7 @@ jobs:
   a1:
     name: A1 part 2 — the au tab
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -1701,7 +1705,7 @@ jobs:
   v1-node:
     name: V1 reasons — headless (parts 1, 2, 3)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -1759,7 +1763,7 @@ jobs:
   v1-page:
     name: V1 reasons — in the page (parts 3p, 4)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -1844,7 +1848,7 @@ jobs:
   v2-node:
     name: V2 strategies — headless (parts 1, 3, 5)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -1902,7 +1906,7 @@ jobs:
   v2-page:
     name: V2 editors — in the page (part 4)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -1975,7 +1979,7 @@ jobs:
   r3-node:
     name: R3a challenges — headless (parts 2, 5)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -2027,7 +2031,7 @@ jobs:
   r3-page:
     name: R3a challenges — in the page (part 7)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -2101,7 +2105,7 @@ jobs:
   r3b-node:
     name: R3b row cycle — headless (part 2)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -2195,7 +2199,7 @@ jobs:
   r3b-page:
     name: R3b row cycle — in the page (part 6)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -2814,7 +2818,7 @@ jobs:
   v4-node:
     name: V4 controls — headless (parts 1, 3, 4, 5)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -2878,7 +2882,7 @@ jobs:
   v4-page:
     name: V4 controls — in the page (parts 6, 8)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -2958,7 +2962,7 @@ jobs:
   v3-node:
     name: V3 progress + watch — headless (parts 1, 2, 3)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -3016,7 +3020,7 @@ jobs:
   v3-page:
     name: V3 progress + watch — in the page (part 5)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -3083,7 +3087,7 @@ jobs:
   v5-page:
     name: V5 Advanced tab — in the page (parts 1, 2)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -3248,7 +3252,7 @@ jobs:
   anchors:
     name: S1 part 1 — automation anchors
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -3345,7 +3349,7 @@ jobs:
   v6-page:
     name: V6 Advanced toggles — in the page (parts 1–6)
     needs: fast
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
